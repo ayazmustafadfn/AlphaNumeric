@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="UTF-8"/><title>Cilalar — Koyu Tema</title>
+<style>
+  :root{
+    --bg:#1E1B2B;--bgAlt:#272336;--surface:#2C2840;--surfaceSoft:#37324D;
+    --textDark:#ECE9F5;--textMuted:#A39FB8;--textSoft:#6F6A85;--ink:#33304A;
+    --lavender:#C3B6F2;--lavenderDeep:#9B82E8;--blue:#A7C7F2;--mint:#9FE6C9;
+    --peach:#FFC9A8;--pink:#FFB3C6;--yellow:#FFE08A;--tile:#3A3552;--tileText:#D8D0F5;
+    --success:#5FCF9C;--successSoft:#26473A;--successText:#8FE6C0;--danger:#FF8FA0;
+    --shadow:0 10px 24px rgba(0,0,0,.4);--shadowSoft:0 4px 10px rgba(0,0,0,.3);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(160deg,#15131F,#221E30);color:var(--textDark);padding:40px 20px;}
+  h1{text-align:center;font-size:28px;font-weight:900;color:#C9BCF5;}
+  p.sub{text-align:center;color:#8E8AA8;margin:8px 0 32px;font-size:15px;}
+  .gallery{display:flex;flex-wrap:wrap;gap:32px;justify-content:center;align-items:flex-start;}
+  .pw{display:flex;flex-direction:column;align-items:center;gap:12px;}
+  .pn{font-weight:800;color:#B6A9E8;font-size:14px;}
+  .phone{width:300px;height:620px;background:var(--bg);border-radius:42px;border:11px solid #0E0C16;box-shadow:var(--shadow);overflow:hidden;position:relative;display:flex;flex-direction:column;}
+  .notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:120px;height:24px;background:#0E0C16;border-radius:0 0 16px 16px;z-index:5;}
+  .screen{flex:1;overflow:hidden;padding:32px 18px 18px;position:relative;}
+  .confetti i{position:absolute;width:9px;height:5px;border-radius:1px;display:block;}
+  .label{font-size:11px;font-weight:800;color:var(--textSoft);letter-spacing:1.2px;margin:15px 0 9px;}
+  .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+  .badge{background:var(--surfaceSoft);color:#C3B6F2;font-size:9.5px;font-weight:800;letter-spacing:1px;padding:6px 10px;border-radius:999px;}
+  .tb{display:flex;align-items:center;gap:8px;}
+  .theme{width:36px;height:36px;border-radius:18px;background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:var(--shadowSoft);}
+  .lang{display:flex;background:var(--surfaceSoft);border-radius:999px;padding:4px;}
+  .lang div{padding:5px 11px;border-radius:999px;font-size:12px;font-weight:800;color:var(--textMuted);}
+  .lang div.on{background:var(--lavenderDeep);color:#fff;}
+  .title{font-size:33px;font-weight:900;line-height:1.05;}.title .a{color:var(--lavenderDeep);}
+  .tag{font-size:12.5px;color:var(--textMuted);margin-top:7px;}
+  .seg{display:flex;background:var(--surfaceSoft);border-radius:999px;padding:5px;}
+  .seg div{flex:1;text-align:center;padding:10px;border-radius:999px;font-weight:700;font-size:13.5px;color:var(--textMuted);}
+  .seg div.on{background:var(--surface);color:#C3B6F2;box-shadow:var(--shadowSoft);}
+  .gcard{display:flex;align-items:center;gap:13px;background:var(--surface);border-radius:22px;padding:12px;box-shadow:var(--shadow);margin-bottom:11px;}
+  .gi{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:23px;}
+  .gt{font-size:16px;font-weight:800;}.gs{font-size:12px;color:var(--textMuted);margin-top:2px;}
+  .chev{margin-left:auto;color:var(--textSoft);font-size:24px;}
+  .scoresbtn{display:flex;align-items:center;justify-content:space-between;background:var(--surfaceSoft);border-radius:20px;padding:14px 18px;}
+  .scoresbtn b{color:#C3B6F2;font-size:16px;}
+  .hdr{display:flex;align-items:center;margin-bottom:6px;}
+  .back{width:36px;height:36px;border-radius:18px;background:var(--surface);box-shadow:var(--shadowSoft);display:flex;align-items:center;justify-content:center;color:var(--lavenderDeep);font-size:24px;font-weight:700;}
+  .htitle{flex:1;text-align:center;font-size:18px;font-weight:800;margin-right:36px;}
+  .trow{display:flex;gap:12px;margin-bottom:8px;}
+  .target{flex:1;background:var(--lavenderDeep);border-radius:24px;padding:15px;box-shadow:var(--shadow);}
+  .target .l{color:#EDE7FF;font-size:11px;font-weight:800;letter-spacing:1.4px;}.target .v{color:#fff;font-size:42px;font-weight:900;}
+  .timer{width:86px;background:var(--surface);border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:var(--shadow);}
+  .timer .v{font-size:30px;font-weight:900;}.timer .l{font-size:10px;color:var(--textMuted);}
+  .tiles{display:flex;flex-wrap:wrap;gap:9px;}
+  .nt{width:56px;height:56px;border-radius:16px;background:var(--tile);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:var(--tileText);box-shadow:var(--shadowSoft);}
+  .nt.used{background:var(--surfaceSoft);opacity:.5;color:var(--textSoft);}.nt.sel{background:var(--lavenderDeep);color:#fff;}
+  .ops{display:flex;gap:9px;}.op{flex:1;height:50px;border-radius:16px;background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:var(--textDark);box-shadow:var(--shadowSoft);}.op.on{background:var(--blue);color:#fff;}
+  .btnrow{display:flex;gap:10px;margin-top:12px;}
+  .btn{flex:1;padding:11px;border-radius:999px;text-align:center;font-weight:800;font-size:14px;box-shadow:var(--shadowSoft);}
+  .b-yellow{background:var(--yellow);color:var(--ink);}.b-blue{background:var(--blue);color:var(--ink);}
+  .b-peach{background:var(--peach);color:var(--ink);}.b-soft{background:var(--surfaceSoft);color:var(--textMuted);}
+  .b-green{background:var(--success);color:#fff;}.b-lav{background:var(--lavenderDeep);color:#fff;}
+  .b-mint{background:var(--mint);color:var(--ink);}
+  .hintcard{background:var(--bgAlt);border-radius:20px;padding:15px;margin-top:13px;box-shadow:var(--shadow);}
+  .hintcard h4{font-size:14px;margin-bottom:8px;}.hintcard .s{color:var(--textMuted);font-weight:600;font-size:14px;margin-bottom:5px;}
+  .banner{border-radius:16px;padding:13px;text-align:center;font-weight:800;font-size:14px;margin-top:11px;}
+  .banner.ok{background:var(--successSoft);color:var(--successText);}
+  .word{min-height:58px;background:var(--surface);border-radius:18px;padding:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;box-shadow:var(--shadowSoft);}
+  .wt{width:42px;height:42px;border-radius:12px;background:var(--lavenderDeep);color:#fff;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:800;}
+  .rack{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;}
+  .lt{width:52px;height:58px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;box-shadow:var(--shadowSoft);}
+  .lt.v{background:var(--peach);color:var(--ink);}.lt.c{background:var(--tile);color:var(--tileText);}.lt.used{opacity:.4;}
+  .res{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;text-align:center;}
+  .res .em{font-size:54px;}.res h2{font-size:25px;font-weight:900;margin:6px 0 12px;}
+  .pill{padding:9px 18px;border-radius:999px;font-weight:900;margin-bottom:13px;background:var(--lavenderDeep);color:#fff;font-size:17px;}
+  .scard{width:100%;background:var(--surface);border-radius:22px;padding:18px;box-shadow:var(--shadow);}
+  .sr{display:flex;justify-content:space-between;padding:8px 0;}.sr .k{color:var(--textMuted);font-weight:700;font-size:16px;}.sr .v{font-weight:800;font-size:16px;}
+  .dv{height:1px;background:var(--surfaceSoft);margin:5px 0;}
+  .sr.t .k{color:var(--textDark);font-weight:900;font-size:18px;}.sr.t .v{color:#C3B6F2;font-weight:900;font-size:23px;}
+</style></head>
+<body>
+<h1>Cilalar · Koyu Tema 🌙</h1>
+<p class="sub">Açık/koyu tema · haptik · ipucu butonu · kazanınca konfeti</p>
+<div class="gallery">
+
+  <!-- DARK HOME -->
+  <div class="pw"><div class="pn">🌙 Ana Menü (koyu)</div>
+  <div class="phone"><div class="notch"></div><div class="screen">
+    <div class="topbar"><div class="badge">KELİME & ZEKÂ OYUNU</div>
+      <div class="tb"><div class="theme">☀️</div><div class="lang"><div class="on">TR</div><div>EN</div></div></div></div>
+    <div class="title">Bir Kelime<br><span class="a">Bir İşlem</span></div>
+    <div class="tag">Harflerle kelime kur, sayılarla hedefi yakala.</div>
+    <div class="label">OYUN MODU</div>
+    <div class="seg"><div class="on">⏱ Yarışma</div><div>🌿 Rahat</div></div>
+    <div class="label">SORU SAYISI</div>
+    <div class="seg"><div class="on">5 soru</div><div>10 soru</div></div>
+    <div class="label">TUR SEÇ</div>
+    <div class="gcard"><div class="gi" style="background:var(--blue)">🔢</div><div><div class="gt">Bir İşlem</div><div class="gs">6 sayı • hedefe ulaş</div></div><div class="chev">›</div></div>
+    <div class="gcard"><div class="gi" style="background:var(--peach)">🔤</div><div><div class="gt">Bir Kelime</div><div class="gs">9 harf • en uzun kelime</div></div><div class="chev">›</div></div>
+    <div class="gcard"><div class="gi" style="background:var(--pink)">👥</div><div><div class="gt">Meydan Oku</div><div class="gs">Kod ile arkadaşına yarış</div></div><div class="chev">›</div></div>
+    <div class="scoresbtn"><b>📊  Skorlar</b><span class="chev">›</span></div>
+  </div></div></div>
+
+  <!-- DARK NUMBERS + HINT -->
+  <div class="pw"><div class="pn">💡 İşlem + İpucu</div>
+  <div class="phone"><div class="notch"></div><div class="screen">
+    <div class="hdr"><div class="back">‹</div><div class="htitle">Bir İşlem</div></div>
+    <div style="color:#C3B6F2;font-weight:800;font-size:14px;margin-bottom:10px">Soru 2/5</div>
+    <div class="trow"><div class="target"><div class="l">HEDEF</div><div class="v">528</div></div>
+      <div class="timer"><div class="v">31</div><div class="l">saniye</div></div></div>
+    <div class="label">SAYILAR</div>
+    <div class="tiles"><div class="nt used">75</div><div class="nt sel">100</div><div class="nt">6</div><div class="nt">3</div><div class="nt used">8</div><div class="nt">2</div></div>
+    <div class="label">İŞLEM</div>
+    <div class="ops"><div class="op">+</div><div class="op">−</div><div class="op on">×</div><div class="op">÷</div></div>
+    <div class="btnrow"><div class="btn b-peach">↶ Geri Al</div><div class="btn b-soft">Sıfırla</div></div>
+    <div class="btnrow"><div class="btn b-yellow">💡 İpucu (-2)</div><div class="btn b-blue">Turu Bitir →</div></div>
+    <div class="hintcard"><h4>💡 İpucu</h4><div class="s">1.  100 × 6 = 600</div><div class="s">2.  75 − 3 = 72</div></div>
+  </div></div></div>
+
+  <!-- DARK LETTERS + CONFETTI -->
+  <div class="pw"><div class="pn">🎉 Kelime + Konfeti</div>
+  <div class="phone"><div class="notch"></div><div class="screen">
+    <div class="confetti" id="cf1"></div>
+    <div class="hdr"><div class="back">‹</div><div class="htitle">Bir Kelime</div></div>
+    <div class="label">KELİMEN</div>
+    <div class="word"><div class="wt">K</div><div class="wt">İ</div><div class="wt">T</div><div class="wt">A</div><div class="wt">P</div><div class="wt">L</div><div class="wt">I</div><div class="wt">K</div></div>
+    <div class="banner ok">✓ "KİTAPLIK" geçerli · +8 puan</div>
+    <div class="label">HARFLER</div>
+    <div class="rack"><div class="lt c used">K</div><div class="lt v used">İ</div><div class="lt c used">T</div><div class="lt v used">A</div><div class="lt c used">P</div><div class="lt c used">L</div><div class="lt v used">I</div><div class="lt c used">K</div><div class="lt v">E</div></div>
+    <div class="btnrow"><div class="btn b-soft">🔀 Karıştır</div><div class="btn b-soft">Temizle</div></div>
+    <div class="btn b-green" style="margin-top:11px">Onayla</div>
+  </div></div></div>
+
+  <!-- DARK RESULT + CONFETTI -->
+  <div class="pw"><div class="pn">🏆 Sonuç + Konfeti</div>
+  <div class="phone"><div class="notch"></div><div class="screen">
+    <div class="confetti" id="cf2"></div>
+    <div class="res">
+      <div class="em">🎉</div><h2>Meydan Oku</h2>
+      <div class="pill">🎉 Kazandın!</div>
+      <div class="scard">
+        <div class="sr"><span class="k">🆚 Rakip</span><span class="v">37</span></div>
+        <div class="sr"><span class="k">🙋 Sen</span><span class="v">43</span></div>
+        <div class="dv"></div>
+        <div class="sr t"><span class="k">Toplam</span><span class="v">43 <span style="color:var(--textSoft);font-size:15px">/ 50</span></span></div>
+      </div>
+      <div class="btn b-lav" style="width:100%;margin-top:18px;flex:none">Tekrar Oyna</div>
+      <div class="btn b-soft" style="width:100%;color:#C3B6F2;flex:none">Ana Menü</div>
+    </div>
+  </div></div></div>
+
+</div>
+<script>
+  const cols=['#9B82E8','#A7C7F2','#9FE6C9','#FFC9A8','#FFB3C6','#FFE08A'];
+  function sprinkle(id,n){const el=document.getElementById(id);for(let i=0;i<n;i++){const s=document.createElement('i');s.style.left=(Math.random()*100)+'%';s.style.top=(Math.random()*70)+'%';s.style.background=cols[i%cols.length];s.style.transform='rotate('+(Math.random()*360)+'deg)';el.appendChild(s);}}
+  sprinkle('cf1',40);sprinkle('cf2',70);
+</script>
+</body></html>
