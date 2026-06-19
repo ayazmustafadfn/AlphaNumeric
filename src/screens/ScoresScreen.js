@@ -18,7 +18,7 @@ function gameName(game, t) {
 
 export default function ScoresScreen({ onBack }) {
   const { t, lang } = useLang();
-  const { colors: c, shadowSoft, shadow } = useTheme();
+  const { colors: c, shadowSoft } = useTheme();
   const styles = useMemo(() => makeStyles(c), [c]);
   const [tab, setTab] = useState('stats');
   const [history, setHistory] = useState([]);
