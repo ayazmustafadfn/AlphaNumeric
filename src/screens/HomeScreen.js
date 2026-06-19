@@ -80,6 +80,7 @@ export default function HomeScreen({ mode, setMode, length, setLength, onSelect 
       <GameCard styles={styles} shadow={shadow} title={t('gNumbersTitle')} subtitle={t('gNumbersSub')} emoji="🔢" color={c.blue} onPress={() => onSelect('numbers')} />
       <GameCard styles={styles} shadow={shadow} title={t('gLettersTitle')} subtitle={t('gLettersSub')} emoji="🔤" color={c.peach} onPress={() => onSelect('letters')} />
       <GameCard styles={styles} shadow={shadow} title={t('gDuelTitle')} subtitle={t('gDuelSub')} emoji="🏆" color={c.mint} onPress={() => onSelect('duel')} />
+      <GameCard styles={styles} shadow={shadow} title={t('gConundrumTitle')} subtitle={t('gConundrumSub')} emoji="🧩" color={c.yellow} onPress={() => onSelect('conundrum')} />
       <GameCard styles={styles} shadow={shadow} title={t('challenge')} subtitle={t('challengeSub')} emoji="👥" color={c.pink} onPress={() => onSelect('challenge')} />
 
       <Pressable onPress={() => { tapLight(); onSelect('scores'); }} style={[styles.scoresBtn, shadowSoft]}>

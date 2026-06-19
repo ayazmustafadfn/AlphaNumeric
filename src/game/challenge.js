@@ -3,6 +3,7 @@
 import { generatePuzzle } from './numbers';
 import { randomRack } from './letters';
 import { bestWords } from './dictionary';
+import { generateConundrum } from './conundrum';
 
 // Hızlı, taşınabilir PRNG (mulberry32) — JS motorları arasında aynı sonuç verir
 export function mulberry32(a) {
@@ -34,11 +35,15 @@ const DUEL_SEQ = ['letters', 'numbers'];
 // challenge: { game, lang, total, seed }
 export function buildQuestions({ game, lang, total, seed }) {
   const seq = game === 'duel' ? DUEL_SEQ : Array(total).fill(game);
-  return seq.map((type, i) => {
+  const questions = seq.map((type, i) => {
     const rng = mulberry32(questionSeed(seed, i));
     if (type === 'numbers') return { type: 'numbers', puzzle: generatePuzzle({ rng }) };
     return { type: 'letters', rack: seededRack(lang, rng) };
   });
+  // Final Conundrum (deterministik, ayrı tohumla)
+  const frng = mulberry32(questionSeed(seed, seq.length + 100));
+  questions.push({ type: 'conundrum', conundrum: generateConundrum(lang, frng) });
+  return questions;
 }
 
 // ---- Kod kodlama / çözme ----

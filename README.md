@@ -55,6 +55,12 @@ Sunucuda derleme kurmana gerek yok — APK'yı GitHub otomatik üretir:
 > için kurulabilir. Google Play'e yüklemek istersen kendi release anahtarınla
 > imzalaman gerekir.
 
+- 🧩 **Conundrum** — 9 karışık harften gizli kelimeyi çöz; Düello ve oturum
+  sonunda büyük puanlı final turu, ayrıca ana menüden bağımsız mod.
+- 🏅 **Başarımlar & istatistik** — rozetler ve ömür-boyu istatistik (oynanan
+  oyun, toplam puan, en uzun kelime, çözülen Conundrum) Skorlar ekranında.
+- ♿ **Erişilebilirlik** — ekran okuyucu etiketleri ve "hareketi azalt" desteği.
+
 ## ✨ Cilalar
 
 - 🌙 **Açık / koyu tema** — ana menüden ay/güneş düğmesiyle anında geçiş (pastel koyu palet).
@@ -68,6 +74,12 @@ Sunucuda derleme kurmana gerek yok — APK'yı GitHub otomatik üretir:
 ```bash
 npm install
 npx expo start      # Expo Go ile telefonda anında dene (QR okut)
+```
+
+Testleri çalıştır (saf oyun mantığı):
+
+```bash
+npm test
 ```
 
 APK'yı yerelde derlemek için (Android SDK + JDK 17 gerekir):

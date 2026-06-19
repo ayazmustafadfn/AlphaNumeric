@@ -1,0 +1,13 @@
+import { useState, useEffect } from 'react';
+import { AccessibilityInfo } from 'react-native';
+
+export function useReduceMotion() {
+  const [reduce, setReduce] = useState(false);
+  useEffect(() => {
+    let mounted = true;
+    AccessibilityInfo.isReduceMotionEnabled().then((v) => { if (mounted) setReduce(!!v); }).catch(() => {});
+    const sub = AccessibilityInfo.addEventListener('reduceMotionChanged', (v) => setReduce(!!v));
+    return () => { mounted = false; sub && sub.remove && sub.remove(); };
+  }, []);
+  return reduce;
+}

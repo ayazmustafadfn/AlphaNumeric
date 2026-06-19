@@ -1,12 +1,13 @@
 import React, { useMemo, useEffect } from 'react';
 import { Text, View, StyleSheet } from 'react-native';
 import { useTheme, radius } from '../theme';
-import { Button } from '../components/ui';
+import { Button, Pop } from '../components/ui';
+import { ACHIEVEMENTS } from '../game/achievements';
 import Confetti from '../components/Confetti';
 import { useLang } from '../i18n';
 import { notifySuccess } from '../haptics';
 
-export default function ResultScreen({ title, emoji = '🏆', rows, total, max, best, isRecord, verdict, celebrate, shareCode, onShare, onPlayAgain, onHome, onScores }) {
+export default function ResultScreen({ title, emoji = '🏆', rows, total, max, best, isRecord, verdict, celebrate, shareCode, onShare, onPlayAgain, onHome, onScores, newAchievements }) {
   const { t } = useLang();
   const { colors: c, shadow } = useTheme();
   const styles = useMemo(() => makeStyles(c), [c]);
@@ -23,6 +24,21 @@ export default function ResultScreen({ title, emoji = '🏆', rows, total, max, 
 
       {verdict && <View style={styles.verdict}><Text style={styles.verdictText}>{verdict}</Text></View>}
       {isRecord && !verdict && <View style={styles.record}><Text style={styles.recordText}>{t('newRecord')}</Text></View>}
+
+      {newAchievements && newAchievements.length > 0 && (
+        <Pop style={[styles.achWrap]}>
+          {newAchievements.map((id) => {
+            const a = ACHIEVEMENTS.find((x) => x.id === id);
+            if (!a) return null;
+            return (
+              <View key={id} style={[styles.achBadge, shadow]} accessibilityLiveRegion="polite">
+                <Text style={styles.achEmoji}>{a.emoji}</Text>
+                <Text style={styles.achText}>{t('newAchievement')} {t(a.titleKey)}</Text>
+              </View>
+            );
+          })}
+        </Pop>
+      )}
 
       <View style={[styles.card, shadow]}>
         {rows.map((r, i) => (
@@ -78,4 +94,8 @@ const makeStyles = (c) =>
     code: { fontSize: 24, fontWeight: '900', color: c.lavenderDeep, letterSpacing: 3, marginTop: 8, textAlign: 'center' },
     codeHint: { fontSize: 12.5, color: c.textMuted, marginTop: 8, textAlign: 'center', lineHeight: 18 },
     btn: { alignSelf: 'stretch', marginTop: 12 },
+    achWrap: { alignSelf: 'stretch', marginBottom: 12, gap: 8 },
+    achBadge: { flexDirection: 'row', alignItems: 'center', backgroundColor: c.yellow, borderRadius: radius.pill, paddingVertical: 8, paddingHorizontal: 14 },
+    achEmoji: { fontSize: 20, marginRight: 8 },
+    achText: { fontSize: 13.5, fontWeight: '800', color: '#8A6D00', flex: 1 },
   });
