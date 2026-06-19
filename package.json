@@ -10,11 +10,23 @@
     "react": "19.2.3",
     "react-native": "0.85.3"
   },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "jest-expo": "~56.0.0"
+  },
   "scripts": {
     "start": "expo start",
     "android": "expo run:android",
     "ios": "expo run:ios",
-    "web": "expo start --web"
+    "web": "expo start --web",
+    "test": "jest"
+  },
+  "jest": {
+    "preset": "jest-expo",
+    "testMatch": ["**/__tests__/**/*.test.js"],
+    "transformIgnorePatterns": [
+      "node_modules/(?!((jest-)?react-native|@react-native(-community)?|expo(nent)?|@expo(nent)?/.*|@react-native-async-storage))"
+    ]
   },
   "private": true
 }
