@@ -19,8 +19,8 @@ const LET_MAX = 9;
 const DUEL_SEQ = ['letters', 'numbers'];
 
 function maxForGame(game, total) {
-  if (game === 'numbers') return NUM_MAX * total + CONUNDRUM_SCORE;
-  if (game === 'letters') return LET_MAX * total + CONUNDRUM_SCORE;
+  if (game === 'numbers') return NUM_MAX * (total - 1) + CONUNDRUM_SCORE;
+  if (game === 'letters') return LET_MAX * (total - 1) + CONUNDRUM_SCORE;
   if (game === 'duel') return LET_MAX + NUM_MAX + CONUNDRUM_SCORE;
   if (game === 'conundrum') return CONUNDRUM_SCORE;
   return 0;
@@ -102,7 +102,9 @@ function AppInner() {
         { label: `🔢 ${t('gNumbersTitle')}`, value: `${scores[1]} ${t('points')}` },
       ];
     } else {
-      const name = game === 'numbers' ? t('gNumbersTitle') : t('gLettersTitle');
+      const name = game === 'numbers' ? t('gNumbersTitle')
+        : game === 'conundrum' ? t('gConundrumTitle')
+        : t('gLettersTitle');
       rows = [{ label: name, value: `${sess.total} ${t('qShort')}` }];
     }
 
