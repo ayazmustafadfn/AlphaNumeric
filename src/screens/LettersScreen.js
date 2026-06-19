@@ -163,7 +163,8 @@ export default function LettersScreen({ mode, onBack, series, fixedRack }) {
 
         {result && (
           <Pop style={[styles.banner, { backgroundColor: result.valid ? c.successSoft : c.dangerSoft }]}>
-            <Text style={[styles.bannerText, { color: result.valid ? c.successText : c.danger }]}>
+            <Text style={[styles.bannerText, { color: result.valid ? c.successText : c.danger }]}
+              accessibilityLiveRegion="polite">
               {result.valid ? t('validWord', { w: U(result.word), n: result.len }) : t('invalidWord', { w: U(result.word) })}
             </Text>
           </Pop>
@@ -175,6 +176,7 @@ export default function LettersScreen({ mode, onBack, series, fixedRack }) {
             const vowel = isVowel(tile.ch, lang);
             return (
               <Pressable key={tile.id} disabled={tile.used || finished} onPress={() => tapRackTile(tile)}
+                accessibilityRole="button" accessibilityLabel={U(tile.ch)}
                 style={[styles.tile, shadowSoft, vowel ? styles.tileVowel : styles.tileCons, tile.used && styles.tileUsed]}>
                 <Text style={[vowel ? styles.tileTextVowel : styles.tileText, tile.used && styles.tileTextUsed]}>{U(tile.ch)}</Text>
               </Pressable>

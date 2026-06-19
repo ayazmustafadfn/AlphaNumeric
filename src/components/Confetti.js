@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { Animated, Dimensions, StyleSheet, View, Easing } from 'react-native';
+import { useReduceMotion } from '../hooks/useReduceMotion';
 
 const { width, height } = Dimensions.get('window');
 const COLORS = ['#A78EE6', '#A7C7F2', '#9FE6C9', '#FFC9A8', '#FFB3C6', '#FFE08A'];
@@ -50,6 +51,8 @@ function Piece({ delay }) {
 }
 
 export default function Confetti({ count = 90 }) {
+  const reduce = useReduceMotion();
+  if (reduce) return null;
   const pieces = useRef(Array.from({ length: count }, (_, i) => i)).current;
   return (
     <View pointerEvents="none" style={StyleSheet.absoluteFill}>
