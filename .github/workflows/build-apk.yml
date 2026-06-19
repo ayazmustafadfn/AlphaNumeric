@@ -1,13 +1,11 @@
 name: Android APK Derle
 
-# Telefona kurulabilir bir APK üretir.
-# Çalıştıktan sonra: Actions > ilgili çalışma > Artifacts > "bir-kelime-bir-islem-apk"
 on:
   push:
     branches:
-      - claude/text-based-mobile-game-4zvvwa
       - main
-  workflow_dispatch: # Actions sekmesinden elle de tetiklenebilir
+      - claude/text-based-mobile-game-4zvvwa
+  workflow_dispatch:
 
 jobs:
   build:
@@ -36,6 +34,14 @@ jobs:
 
       - name: Native android projesini üret (prebuild)
         run: npx expo prebuild --platform android --no-install
+
+      - name: Gradle ayarları (BuildConfig + bellek)
+        run: |
+          {
+            echo ""
+            echo "android.defaults.buildfeatures.buildconfig=true"
+            echo "org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8"
+          } >> android/gradle.properties
 
       - name: APK derle (release)
         run: |
