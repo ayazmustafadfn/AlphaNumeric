@@ -25,6 +25,7 @@ export default function LettersScreen({ mode, onBack, series, fixedRack }) {
   const [word, setWord] = useState([]);
   const [result, setResult] = useState(null);
   const [roundBest, setRoundBest] = useState(0);
+  const [roundBestWord, setRoundBestWord] = useState('');
   const [revealed, setRevealed] = useState(null);
   const [finished, setFinished] = useState(false);
   const [celebrateKey, setCelebrateKey] = useState(0);
@@ -94,7 +95,7 @@ export default function LettersScreen({ mode, onBack, series, fixedRack }) {
     const valid = isValidWord(currentWord, lang);
     if (valid) {
       notifySuccess();
-      if (word.length > roundBest) setRoundBest(word.length);
+      if (word.length > roundBest) { setRoundBest(word.length); setRoundBestWord(currentWord); }
       if (word.length >= 6) setCelebrateKey((k) => k + 1);
     } else {
       notifyError();
@@ -105,7 +106,7 @@ export default function LettersScreen({ mode, onBack, series, fixedRack }) {
     setFinished(true);
     setRevealed(bestWords(rack.map((tt) => tt.ch), lang));
   }
-  function complete() { series && series.onComplete(roundBest); }
+  function complete() { series && series.onComplete(roundBest, { word: roundBestWord }); }
 
   const title = series?.label || t('gLettersTitle');
 
