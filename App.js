@@ -100,6 +100,7 @@ function AppInner() {
       rows = [
         { label: `🔤 ${t('gLettersTitle')}`, value: `${scores[0]} ${t('points')}` },
         { label: `🔢 ${t('gNumbersTitle')}`, value: `${scores[1]} ${t('points')}` },
+        { label: `🧩 ${t('gConundrumTitle')}`, value: `${scores[2]} ${t('points')}` },
       ];
     } else {
       const name = game === 'numbers' ? t('gNumbersTitle')
@@ -117,7 +118,7 @@ function AppInner() {
       if (q.type === 'letters') {
         if (sc > longestWordLen) { longestWordLen = sc; longestWord = metas[i]?.word || longestWord; }
       } else if (q.type === 'numbers') {
-        if (sc >= NUM_MAX) exactTarget = true;
+        if (metas[i]?.exactTarget) exactTarget = true;
       } else if (q.type === 'conundrum') {
         if (metas[i]?.conundrumSolved) conundrumSolved = true;
       }

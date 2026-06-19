@@ -56,7 +56,7 @@ export default function NumbersScreen({ mode, onBack, series, puzzle: propPuzzle
     setRevealed(true);
   }
   function complete() {
-    series && series.onComplete(finalScore);
+    series && series.onComplete(finalScore, { exactTarget: bestDiff === 0 });
   }
   const tileById = (id) => tiles.find((tt) => tt.id === id);
 
