@@ -42,6 +42,22 @@ jobs:
             echo "android.defaults.buildfeatures.buildconfig=true"
             echo "org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8"
           } >> android/gradle.properties
+          # Modül seviyesinde buildConfig özelliğini kesin aç (AGP 9 global flag'i yok sayıyor;
+          # MainActivity/MainApplication BuildConfig ve R referanslarının çözülmesi için gerekli).
+          node -e "
+            const fs = require('fs');
+            const p = 'android/app/build.gradle';
+            let s = fs.readFileSync(p, 'utf8');
+            if (!/buildConfig\s*=?\s*true/.test(s)) {
+              s = s.replace(/android\s*\{/, (m) => m + '\n    buildFeatures {\n        buildConfig true\n    }');
+              fs.writeFileSync(p, s);
+              console.log('buildConfig eklendi -> app/build.gradle');
+            } else {
+              console.log('buildConfig zaten mevcut');
+            }
+          "
+          echo '--- app/build.gradle (buildFeatures civarı) ---'
+          grep -n -A3 'buildFeatures' android/app/build.gradle || echo '(buildFeatures bulunamadı)'
 
       - name: APK derle (release)
         run: |
