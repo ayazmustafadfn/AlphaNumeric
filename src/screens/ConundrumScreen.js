@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Text, View, StyleSheet, Pressable, ScrollView } from 'react-native';
 import { useTheme, radius } from '../theme';
 import { Header, Button, Card, Pop } from '../components/ui';
@@ -13,7 +13,7 @@ const ROUND_SECONDS = 30;
 
 export default function ConundrumScreen({ mode, onBack, series, fixed }) {
   const { t, lang } = useLang();
-  const { colors: c, shadow, shadowSoft } = useTheme();
+  const { colors: c, shadowSoft } = useTheme();
   const styles = useMemo(() => makeStyles(c), [c]);
   const timed = mode === 'yarisma';
   const U = (s) => (s ? upper(s, lang) : '');
@@ -55,7 +55,7 @@ export default function ConundrumScreen({ mode, onBack, series, fixed }) {
   function submit() {
     if (finished || word.length !== tiles.length) return;
     const ok = checkConundrum(answer, puzzle.scrambled, lang);
-    if (ok) { notifySuccess(); setScore(CONUNDRUM_SCORE); setCelebrateKey((k) => k + 1); }
+    if (ok) { notifySuccess(); setCelebrateKey((k) => k + 1); }
     else notifyError();
     setResult({ ok });
     if (ok) endRound(CONUNDRUM_SCORE);
