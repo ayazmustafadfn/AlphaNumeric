@@ -35,6 +35,28 @@ jobs:
       - name: Native android projesini üret (prebuild)
         run: npx expo prebuild --platform android --no-install
 
+      - name: Üretilen Kotlin paket adını namespace'e eşitle
+        # Expo prebuild, Türkçe uygulama adından ("Bir Kelime Bir İşlem") hatalı bir
+        # Kotlin paket adı üretiyor ("com.birkelimebirilem"); bu, namespace ile
+        # (com.ayazmustafadfn.birkelimebirislem) uyuşmadığından MainActivity/MainApplication
+        # içindeki R ve BuildConfig referansları çözülemiyor. Paket satırını namespace'e eşitle.
+        run: |
+          node -e "
+            const fs = require('fs');
+            const g = fs.readFileSync('android/app/build.gradle', 'utf8');
+            const ns = (g.match(/namespace\s+['\"]([^'\"]+)['\"]/) || [])[1];
+            if (!ns) { console.error('namespace bulunamadı'); process.exit(1); }
+            console.log('namespace:', ns);
+            const dir = 'android/app/src/main/java/' + ns.replace(/\./g, '/') + '/';
+            for (const f of ['MainActivity.kt', 'MainApplication.kt']) {
+              const p = dir + f;
+              let s = fs.readFileSync(p, 'utf8');
+              const fixed = s.replace(/^package\s+[\w.]+/m, 'package ' + ns);
+              if (fixed !== s) { fs.writeFileSync(p, fixed); console.log('paket düzeltildi:', f, '->', ns); }
+              else { console.log('paket zaten doğru:', f); }
+            }
+          "
+
       - name: Gradle ayarları (BuildConfig + bellek)
         run: |
           {
@@ -42,22 +64,6 @@ jobs:
             echo "android.defaults.buildfeatures.buildconfig=true"
             echo "org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8"
           } >> android/gradle.properties
-          # Modül seviyesinde buildConfig özelliğini kesin aç (AGP 9 global flag'i yok sayıyor;
-          # MainActivity/MainApplication BuildConfig ve R referanslarının çözülmesi için gerekli).
-          node -e "
-            const fs = require('fs');
-            const p = 'android/app/build.gradle';
-            let s = fs.readFileSync(p, 'utf8');
-            if (!/buildConfig\s*=?\s*true/.test(s)) {
-              s = s.replace(/android\s*\{/, (m) => m + '\n    buildFeatures {\n        buildConfig true\n    }');
-              fs.writeFileSync(p, s);
-              console.log('buildConfig eklendi -> app/build.gradle');
-            } else {
-              console.log('buildConfig zaten mevcut');
-            }
-          "
-          echo '--- app/build.gradle (buildFeatures civarı) ---'
-          grep -n -A3 'buildFeatures' android/app/build.gradle || echo '(buildFeatures bulunamadı)'
 
       - name: APK derle (release)
         run: |
