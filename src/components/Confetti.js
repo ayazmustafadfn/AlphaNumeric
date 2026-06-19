@@ -52,8 +52,8 @@ function Piece({ delay }) {
 
 export default function Confetti({ count = 90 }) {
   const reduce = useReduceMotion();
-  if (reduce) return null;
   const pieces = useRef(Array.from({ length: count }, (_, i) => i)).current;
+  if (reduce) return null;
   return (
     <View pointerEvents="none" style={StyleSheet.absoluteFill}>
       {pieces.map((i) => (
